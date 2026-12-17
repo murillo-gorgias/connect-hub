@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-stage="loading">
+<head>
+<meta charset="utf-8">
+<title>Gorgias Connect 2027 · Concept reveal v3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBFAFB">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="nav" data-live>
+  <p class="mark"><span class="star" aria-hidden="true">✳</span>Gorgias Connect 2027</p>
+  <p class="chapter" aria-live="polite"><span data-chapter="0">Spring 2027</span><span data-chapter="1">01 · The day</span><span data-chapter="2">02 · Four cities</span><span data-chapter="3">03 · Apply</span><span data-chapter="4">See you there</span></p>
+  <a class="button small" href="#apply">Apply to attend</a>
+</header>
+
+<!-- Copy that rides on the film. Each block shows when the story reaches its shot (data-at). -->
+<div class="overlay">
+  <section class="block hero-foot" data-at="hero" aria-label="Dates">
+    <h1 class="sr">Gorgias Connect 2027</h1>
+    <p class="dates"><span>Sydney <em>Apr 22</em></span><span>New York <em>May 6</em></span><span>Los Angeles <em>May 13</em></span><span>London <em>May 27</em></span></p>
+    <p class="cue"><span>Scroll</span><i aria-hidden="true"></i></p>
+  </section>
+
+  <section class="block day" data-at="glass" aria-labelledby="day-title">
+    <p class="eyebrow"><span class="star" aria-hidden="true">✳</span>The day</p>
+    <h2 id="day-title" data-words>One day in a room with the people who run customer experience at the best brands in ecommerce.</h2>
+    <ul class="agenda">
+      <li style="--d: 0.36">Talks from the brands setting the pace.</li>
+      <li style="--d: 0.44">Working sessions in small rooms.</li>
+      <li style="--d: 0.52">Dinner with everyone you met.</li>
+    </ul>
+  </section>
+
+  <section class="block city" data-at="city-0" aria-label="Sydney">
+    <h2 class="sr">Sydney</h2>
+    <p class="count">01 <i>/</i> 04</p>
+    <p class="when">Thursday, April 22, 2027</p>
+  </section>
+  <section class="block city" data-at="city-1" aria-label="New York">
+    <h2 class="sr">New York</h2>
+    <p class="count">02 <i>/</i> 04</p>
+    <p class="when">Thursday, May 6, 2027</p>
+  </section>
+  <section class="block city" data-at="city-2" aria-label="Los Angeles">
+    <h2 class="sr">Los Angeles</h2>
+    <p class="count">03 <i>/</i> 04</p>
+    <p class="when">Thursday, May 13, 2027</p>
+  </section>
+  <section class="block city" data-at="city-3" aria-label="London">
+    <h2 class="sr">London</h2>
+    <p class="count">04 <i>/</i> 04</p>
+    <p class="when">Thursday, May 27, 2027</p>
+  </section>
+
+  <section class="block apply" id="apply" data-at="apply" aria-labelledby="apply-title">
+    <p class="eyebrow"><span class="star" aria-hidden="true">✳</span>Apply</p>
+    <h2 id="apply-title" data-words>Every seat is by application.</h2>
+    <p class="lede" style="--d: 0.3">Each city hosts 50 to 150 people. Everyone applies.</p>
+    <p class="actions" style="--d: 0.42"><a class="button" href="#apply">Apply to attend</a></p>
+  </section>
+
+  <section class="block outro" data-at="outro" aria-label="Closing">
+    <p class="cities" style="--d: 0.55">Sydney · New York · Los Angeles · London · Spring 2027</p>
+    <p class="actions" style="--d: 0.65"><a class="button" href="#apply">Apply to attend</a></p>
+    <footer style="--d: 0.75">
+      <button class="replay" type="button">Replay the reveal</button>
+    </footer>
+  </section>
+
+  <nav class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></nav>
+</div>
+
+<!-- The scroll track: its height sets the pace of the film. -->
+<main class="track" aria-hidden="true"></main>
+
+<script src="logo-paths.js"></script>
+<script src="look63.js"></script>
+<script src="gl.js"></script>
+<script src="shaders/common.js"></script>
+<script src="shaders/passes.js"></script>
+<script src="shapes/connect-flat.js"></script>
+<script src="engine.js"></script>
+<script src="story.js"></script>
+<script src="palettes.js"></script>
+<script src="palette-panel.js"></script>
+</body>
+</html>

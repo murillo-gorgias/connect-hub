@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connect 2027 · Design canvas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Design canvas: lay out the Connect key visual on a chosen format, then export it whole or as layers for Figma.
+     Opens from disk. Desktop only. Notes: CANVAS.md. -->
+<div id="app">
+  <header id="bar">
+    <p class="mark"><span aria-hidden="true">✳</span> Connect canvas</p>
+    <label class="field"><span>Format</span><select id="format"></select></label>
+    <span id="custom-size" hidden>
+      <input id="custom-w" type="number" min="64" max="8192" step="1" aria-label="Width in pixels"> ×
+      <input id="custom-h" type="number" min="64" max="8192" step="1" aria-label="Height in pixels">
+    </span>
+    <span id="size-note"></span>
+    <label class="field"><span>Copy layout from</span><select id="copy-from"></select></label>
+    <span class="grow"></span>
+    <div id="sets" role="group" aria-label="Colour set"></div>
+    <button id="edit-colours" type="button">Edit colours</button>
+    <span class="rule"></span>
+    <button id="undo" type="button" title="Undo (Cmd Z)">Undo</button>
+    <button id="redo" type="button" title="Redo (Shift Cmd Z)">Redo</button>
+    <button id="layout-text" type="button" title="See this layout as text, to share it or paste one in">Layout as text</button>
+    <button id="start-over" type="button" title="Put this format back to its starting layout">Start over</button>
+    <button id="open-export" type="button" class="primary">Export</button>
+  </header>
+
+  <aside id="layers">
+    <h2>Layers</h2>
+    <ul id="layer-list"></ul>
+    <button id="add-text" type="button">Add text</button>
+  </aside>
+
+  <main id="desk">
+    <div id="tools" role="group" aria-label="What dragging the glass does"></div>
+    <div id="board">
+      <canvas id="stage"></canvas>
+      <div id="overlay">
+        <i id="guide-x" hidden></i><i id="guide-y" hidden></i>
+        <div id="pick" hidden><b data-handle="scale" title="Drag to resize" hidden></b></div>
+        <i id="sharp" hidden title="The sharp point"></i>
+      </div>
+    </div>
+    <p id="hint"></p>
+    <p id="status" hidden></p>
+  </main>
+
+  <aside id="inspector"></aside>
+</div>
+
+<dialog id="export">
+  <form method="dialog" id="export-form">
+    <h2>Export PNG files</h2>
+    <fieldset>
+      <legend>What to export</legend>
+      <label><input type="checkbox" name="whole" checked> The whole art, as one flat picture</label>
+      <label><input type="checkbox" name="ground" checked> Background alone</label>
+      <label><input type="checkbox" name="type" checked> Text alone, on a clear ground</label>
+      <label><input type="checkbox" name="cast" checked> Shadow and light behind the shape, on a clear ground</label>
+      <label><input type="checkbox" name="glass" checked> The 3D shape alone, on a clear ground</label>
+    </fieldset>
+    <fieldset>
+      <legend>Size</legend>
+      <div id="export-sizes" class="choices"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Options</legend>
+      <label><input type="checkbox" name="clip" checked> Clip the 3D shape at the edges of the format</label>
+      <p class="aside">Turn this off to get the whole shape, past the edges, to move it freely in Figma. Its X and Y position in the frame are in the file name.</p>
+      <label><input type="checkbox" name="grain" checked> Keep the film grain</label>
+      <label><input type="checkbox" name="seesType" checked> The shape shows the text behind it, bent by the glass</label>
+      <p class="aside">Turn this off if you plan to move the text in Figma. The flat picture always keeps it.</p>
+      <label class="line">Shadow layer made for
+        <select name="castMode">
+          <option value="normal">Normal blend</option>
+          <option value="multiply">Multiply blend</option>
+        </select>
+      </label>
+      <p class="aside">Normal matches this layout exactly. Multiply stays right when you move the text or change the background in Figma: set that layer's blend to Multiply.</p>
+      <label class="line">File name starts with <input type="text" name="prefix" spellcheck="false"></label>
+    </fieldset>
+    <p class="aside">In Figma, stack from the bottom: background, text, shadow and light, shape. The files are numbered in that order. More than one file comes as a zip, with the layout saved inside as text.</p>
+    <p id="export-progress" role="status"></p>
+    <div class="actions">
+      <button type="button" id="export-cancel">Close</button>
+      <button type="submit" id="export-go" class="primary">Export</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="layout-dialog">
+  <form method="dialog">
+    <h2>This layout as text</h2>
+    <p class="aside">Copy it to keep or share this layout. Paste another layout here and choose Apply to load it.</p>
+    <textarea id="layout-json" spellcheck="false" rows="14"></textarea>
+    <p id="layout-problem" role="status"></p>
+    <div class="actions">
+      <button type="button" id="layout-close">Close</button>
+      <button type="button" id="layout-copy">Copy</button>
+      <button type="button" id="layout-apply" class="primary">Apply</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="../reveal-v3/logo-paths.js"></script>
+<script src="../reveal-v3/look63.js"></script>
+<script src="../reveal-v3/gl.js"></script>
+<script src="../reveal-v3/shaders/common.js"></script>
+<script src="../reveal-v3/shaders/passes.js"></script>
+<script src="shaders.js"></script>
+<script src="../reveal-v3/shapes/connect-flat.js"></script>
+<script src="engine.js"></script>
+<script src="../reveal-v3/palettes.js"></script>
+<script src="state.js"></script>
+<script src="scene.js"></script>
+<script src="view.js"></script>
+<script src="panel.js"></script>
+<script src="export.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
