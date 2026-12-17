@@ -13,7 +13,7 @@
     href         The page's folder, ending in a slash, or a full address. Leave it out while the page is not ready.
     image        Path to the tile image. Leave it out while the page is not ready.
 
-  A tile without href shows as "To be decided" and opens nothing.
+  A tile without href shows as "To be created" and opens nothing.
 */
 window.HUB_PROJECTS = [
   {
@@ -34,8 +34,10 @@ window.HUB_PROJECTS = [
   },
   {
     title: 'Figma file',
-    description: 'The Connect 2027 design file.',
+    description: 'The Connect 2027 design file in Figma.',
     kind: 'Figma',
+    href: 'https://www.figma.com/design/mVhbXBJEUgIxUBkZf6AR0k/Gorgias-Connect-2027?node-id=109-13821',
+    image: 'thumbs/figma.png',
   },
   {
     title: 'Event landing page',

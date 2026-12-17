@@ -4,7 +4,7 @@
 
   var REQUIRED_FIELDS = ['title', 'description', 'kind'];
   var ASTERISK = '✳︎';
-  var SOON = 'To be decided';
+  var SOON = 'To be created';
 
   var grid = document.getElementById('grid');
   var count = document.getElementById('count');

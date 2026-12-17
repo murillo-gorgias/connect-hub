@@ -1,6 +1,6 @@
 # Connect Hub
 
-A home for the Gorgias Connect 2027 identity: its pages and tools. The homepage is a grid of tiles. Each tile opens a live page hosted in this repo, or shows "To be decided" until the page exists.
+A home for the Gorgias Connect 2027 identity: its pages and tools. The homepage is a grid of tiles. Each tile opens a live page hosted in this repo, or shows "To be created" until the page exists.
 
 **Live:** https://murillo-gorgias.github.io/connect-hub/
 
@@ -30,7 +30,7 @@ git add -A && git commit -m "Update the pages" && git push
 
 1. Put the page's files in a folder at the top of this repo, with an `index.html` inside. Or use a full address, for a page hosted elsewhere (the Figma file, for example).
 2. Save a tile image in `thumbs/` at 1600 x 1000 px.
-3. Add or fill in an entry in `projects.js`. A tile without `href` shows as "To be decided".
+3. Add or fill in an entry in `projects.js`. A tile without `href` shows as "To be created".
 
 ## Run it locally
 
